@@ -132,6 +132,11 @@ def main():
             '[main] POSTGRES_URL not configured; HSV calibration will be memory-only'
         )
 
+    # Health-check port. Default 8001 (single-detector layout). Override with
+    # HEALTH_PORT when running a second detector on the same host (network_mode
+    # host) so the two do not collide on the same socket — e.g. 8011 for cam 2.
+    health_port = int(os.getenv('HEALTH_PORT', '8001'))
+
     detector = DetectorService(
         frame_input=frame_input,
         config_port=config_port,
@@ -145,6 +150,7 @@ def main():
         gateway_url=gateway_url,
         frame_skip=processing_frame_skip,
         signal_scale=signal_scale,
+        health_port=health_port,
         calibration_repository=calibration_repository,
         calibration_required_samples=calibration_samples,
         calibration_min_quality=calibration_min_quality,

@@ -95,6 +95,77 @@ services:
               count: 1
               capabilities: [gpu]
 
+  # ---------------------------------------------------------------------------
+  # Segunda camara (linea 2) en el MISMO Jetson.
+  # No arranca por defecto — solo con el profile 'cam2':
+  #     docker compose --profile cam2 up -d vision-event-detector-cam2
+  #
+  # Para agregar/cambiar la camara SOLO edita CAM2_URL en el archivo .env
+  # (junto a este compose) y reinicia el servicio. Todo lo demas ya esta fijo.
+  #
+  # Medido en Orin Nano 8GB Super: 2 detectores = ~2.7/6 cores, GPU idle. OK.
+  # ---------------------------------------------------------------------------
+  vision-event-detector-cam2:
+    profiles: ["cam2"]
+    build:
+      context: ../../services/vision-event-detector
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    runtime: nvidia
+    network_mode: host
+    environment:
+      NVIDIA_VISIBLE_DEVICES: all
+      CONFIG_SERVICE_URL: http://127.0.0.1:8004
+      RESILIENCIA_URL: http://127.0.0.1:8002
+      GATEWAY_URL: http://127.0.0.1:8005
+      LINEA_ID: "2"
+      DEVICE_ID: ${CAM2_DEVICE_ID:-jetson-dev-01-cam2}
+      # >>> UNICA PERILLA: la URL RTSP de la camara 2 (con su IP). <<<
+      # Ej: rtsp://usuario:clave@192.168.1.200:554/Streaming/Channels/101
+      # Default vacio a proposito: asi el perfil por defecto (1 camara) NO se
+      # rompe si CAM2_URL no esta definida. Debes ponerla en .env antes de
+      # levantar el profile cam2, o el detector 2 no encontrara camara.
+      CAMERA_URL: ${CAM2_URL:-}
+      # Puerto de health propio para NO chocar con el detector 1 (8001).
+      HEALTH_PORT: ${CAM2_HEALTH_PORT:-8011}
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGDATABASE: mentor_edge
+      PGUSER: mentor
+      PGPASSWORD: mentor
+      CALIBRATION_SAMPLES: ${CALIBRATION_SAMPLES:-30}
+      CALIBRATION_MIN_QUALITY: ${CALIBRATION_MIN_QUALITY:-0.90}
+      CALIBRATION_EXPIRY_DAYS: ${CALIBRATION_EXPIRY_DAYS:-90}
+      SEPARATOR_MODE: ${CAM2_SEPARATOR_MODE:-texture}
+      EVENT_SPOOL_PATH: /var/lib/mentor/vision-events.sqlite3
+      OEE_STATE_FILE: /var/lib/mentor/last_oee_emit
+      EVENT_SPOOL_MAX_EVENTS: ${EVENT_SPOOL_MAX_EVENTS:-10000}
+      EVENT_SPOOL_MAX_EVENT_BYTES: ${EVENT_SPOOL_MAX_EVENT_BYTES:-65536}
+      EVENT_RETRY_INITIAL_S: ${EVENT_RETRY_INITIAL_S:-1}
+      EVENT_RETRY_MAX_S: ${EVENT_RETRY_MAX_S:-60}
+      EVENT_RETRY_MAX_ATTEMPTS: ${EVENT_RETRY_MAX_ATTEMPTS:-0}
+      EVENT_HTTP_TIMEOUT_S: ${EVENT_HTTP_TIMEOUT_S:-5}
+      TZ: ${TZ:-America/Lima}
+    volumes:
+      # Spool propio — no compartir el sqlite/estado con el detector 1.
+      - vision_event_spool_cam2:/var/lib/mentor
+    depends_on:
+      postgres:
+        condition: service_healthy
+      edge-config-service:
+        condition: service_healthy
+      resiliencia:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
   resiliencia:
     build:
       context: ../../services/resiliencia
@@ -259,4 +330,6 @@ volumes:
   pgdata:
     driver: local
   vision_event_spool:
+    driver: local
+  vision_event_spool_cam2:
     driver: local

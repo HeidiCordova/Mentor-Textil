@@ -1,0 +1,43 @@
+/* Cifras clave en la portada */
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.8rem;
+  margin: 1.2rem 0 1.6rem;
+}
+.cifras > div {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  padding: 0.8rem 0.9rem;
+}
+.cifras strong {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--md-primary-fg-color);
+}
+[data-md-color-scheme="slate"] .cifras strong {
+  color: var(--md-accent-fg-color);
+}
+.cifras span {
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Figuras: centradas y con pie */
+.md-typeset figure img {
+  border-radius: 0.3rem;
+  background: #fff;
+}
+.md-typeset figcaption {
+  max-width: 44rem;
+  font-size: 0.7rem;
+}
+
+/* Tablas anchas sin desbordar en móvil */
+.md-typeset__table {
+  min-width: 100%;
+}
+
+/* Glosario */
+.md-typeset dl dt { margin-top: 0.8em; }

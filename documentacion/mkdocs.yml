@@ -1,0 +1,107 @@
+site_name: Mentor Textil · Documentación
+site_description: >-
+  Registro automático del paso de paneles textiles por visión artificial,
+  ejecutado en el borde (Jetson Orin Nano).
+site_author: Heidi Stephany Cordova Silva
+repo_url: https://github.com/HeidiCordova/Mentor-Textil
+repo_name: HeidiCordova/Mentor-Textil
+edit_uri: edit/main/documentacion/docs/
+copyright: © 2026 Mentor Textil
+
+docs_dir: docs
+
+theme:
+  name: material
+  language: es
+  icon:
+    repo: fontawesome/brands/github
+    logo: material/eye-outline
+  favicon: img/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: Cambiar a modo oscuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: Cambiar a modo claro
+  features:
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - navigation.tracking
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+extra_css:
+  - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
+
+plugins:
+  - search:
+      lang: es
+
+markdown_extensions:
+  - abbr
+  - def_list
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - footnotes
+  - toc:
+      permalink: true
+      title: Tabla de contenidos
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Bienvenido: index.md
+  - Documentación técnica:
+      - Mapa del sistema: sistema/mapa-del-sistema.md
+      - Arquitectura: sistema/arquitectura.md
+      - Algoritmo de conteo: sistema/algoritmo-de-conteo.md
+      - Modelo de datos: sistema/modelo-de-datos.md
+      - Integración (Node-RED y Modbus): sistema/integracion.md
+      - Calidad del software: sistema/calidad-del-software.md
+  - Manual de operación:
+      - operacion/index.md
+      - Despliegue en el Jetson: operacion/despliegue.md
+      - Agregar una segunda cámara: operacion/segunda-camara.md
+      - Calibrar una cámara: operacion/calibrar-camara.md
+      - Incidencias frecuentes: operacion/incidencias.md
+  - Infraestructura:
+      - Hardware de planta: infraestructura/hardware.md
+  - Proyecto:
+      - proyecto/index.md
+      - Requisitos: proyecto/requisitos.md
+      - Validación en planta: proyecto/resultados.md
+  - Glosario: glosario.md

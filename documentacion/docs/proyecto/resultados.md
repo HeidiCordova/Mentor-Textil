@@ -2,7 +2,7 @@
 
 ## Precisión del conteo
 
-Se comparó, **día por día**, el conteo del sistema con el registro manual de la planta durante 45 días con producción. La planta cuenta cada panel al cortarlo, lo anota en papel y después lo pasa a su tablero de Power BI. La precisión se calcula con el error de cada día, así el exceso de un día no compensa la falta de otro:
+Se comparó, **día por día**, el conteo del sistema con el registro manual de la planta durante **más de dos meses** de operación continua (45 días con producción). La planta cuenta cada panel al cortarlo, lo anota en papel y después lo pasa a su tablero de Power BI. La precisión se calcula con el error de cada día, así el exceso de un día no compensa la falta de otro:
 
 \[
 \text{Precisión} = \left(1 - \frac{\sum_d |\text{sistema}_d - \text{planta}_d|}{\sum_d \text{planta}_d}\right) \times 100
@@ -10,7 +10,7 @@ Se comparó, **día por día**, el conteo del sistema con el registro manual de 
 
 | Métrica | Valor |
 |---|---|
-| Días con producción | 45 (14 en agosto, 21 en septiembre, 10 en octubre) |
+| Periodo de validación | Más de dos meses, con 45 días de producción |
 | Paneles: sistema / planta | **762 / 762** |
 | Días con coincidencia exacta | 45 de 45 |
 | Error absoluto medio por día | 0 paneles |
@@ -39,13 +39,15 @@ La coincidencia se dio tanto en días de mucha producción (36 paneles) como de 
 
 </div>
 
-### Resumen por mes
+### Resumen por tramo
 
-| Mes | Días con producción | Sistema | Registro manual | Diferencia |
+El periodo se dividió en tres tramos consecutivos. El conteo coincidió en todos.
+
+| Tramo | Días con producción | Sistema | Registro manual | Diferencia |
 |---|---|---|---|---|
-| Agosto | 14 | 227 | 227 | 0 |
-| Septiembre | 21 | 347 | 347 | 0 |
-| Octubre | 10 | 188 | 188 | 0 |
+| Primero | 14 | 227 | 227 | 0 |
+| Segundo | 21 | 347 | 347 | 0 |
+| Tercero | 10 | 188 | 188 | 0 |
 | **Total** | **45** | **762** | **762** | **0** |
 
 ## Cómo se llegó al 100 %
@@ -89,7 +91,7 @@ El mismo software se instaló en una **segunda máquina** (línea 2), en el mism
 
 ## En resumen
 
-* El sistema funciona en planta en todos los turnos, sin intervención del operario.
+* Lleva **unos cinco meses funcionando en planta**, en todos los turnos (también de noche) y sin intervención del operario.
 * La señal de textura llevó la precisión de ≈ 50 % a **100 %**: 762 de 762 paneles en 45 días, con un objetivo de ≥ 80 %. Las reglas de la máquina de estados evitan registros durante las paradas.
 * La autocalibración alcanzó una calidad de 0,986 a 0,999, con historial completo.
 * Corre en tiempo real con 15,5 % de CPU y 8 % de memoria; latencia P95 de 38 ms.
